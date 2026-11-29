@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FLR Browser</string>
+    <string name="url_hint">Digite um endereço ou pesquise…</string>
+</resources>

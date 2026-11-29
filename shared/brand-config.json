@@ -1,0 +1,30 @@
+{
+  "appName": "FLR Browser",
+  "appId": "br.eng.flr.browser",
+  "version": "1.0.0",
+  "homeUrl": "https://flr.eng.br",
+  "searchEngineUrl": "https://www.google.com/search?q=",
+  "theme": {
+    "bgDeep": "#070C18",
+    "bgSurface": "#0E182C",
+    "bgElevated": "#1E3154",
+    "accent": "#3B82F6",
+    "accentHover": "#2563EB",
+    "textPrimary": "#F8FAFC",
+    "textMuted": "#94A3B8",
+    "danger": "#EF4444"
+  },
+  "defaultBookmarks": [
+    {
+      "title": "Portal FLR",
+      "url": "https://flr.eng.br"
+    }
+  ],
+  "siteFilter": {
+    "mode": "blacklist",
+    "blacklist": [],
+    "whitelist": ["flr.eng.br"]
+  },
+  "kioskMode": false,
+  "adminPin": "1234"
+}

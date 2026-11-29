@@ -1,0 +1,51 @@
+{
+  "name": "flr-browser-desktop",
+  "version": "1.0.0",
+  "description": "FLR Browser - Navegador corporativo FLR Engenharia",
+  "main": "dist-ts/main.js",
+  "author": "FLR Engenharia",
+  "license": "PROPRIETARY",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && electron .",
+    "dist:win": "tsc && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.3"
+  },
+  "build": {
+    "appId": "br.eng.flr.browser",
+    "productName": "FLR Browser",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist-ts/**/*",
+      "src/renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FLR Browser",
+      "installerLanguages": ["pt_BR", "en_US"],
+      "language": "1046"
+    }
+  }
+}

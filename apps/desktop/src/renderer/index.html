@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLR Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="chrome" class="chrome">
+    <div id="tabBar" class="tab-bar">
+      <div class="brand-badge" title="FLR Browser">
+        <img src="../../assets/icon.png" alt="FLR" />
+      </div>
+      <div id="tabsContainer" class="tabs-container"></div>
+      <button id="btnNewTab" class="icon-btn new-tab-btn" title="Nova aba">+</button>
+      <div id="kioskBadge" class="kiosk-badge hidden">
+        <span>Modo Quiosque</span>
+        <button id="btnKioskUnlock" class="kiosk-unlock-btn" title="Desbloquear (Ctrl+Shift+K)">Admin</button>
+      </div>
+    </div>
+
+    <div id="navBar" class="nav-bar">
+      <div class="nav-controls">
+        <button id="btnBack" class="icon-btn" title="Voltar">&#8592;</button>
+        <button id="btnForward" class="icon-btn" title="Avançar">&#8594;</button>
+        <button id="btnReload" class="icon-btn" title="Recarregar">&#8635;</button>
+        <button id="btnHome" class="icon-btn home-btn" title="Página Inicial FLR">&#8962;</button>
+      </div>
+
+      <form id="addressForm" class="address-form">
+        <input
+          id="addressInput"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Digite um endereço ou pesquise..."
+        />
+        <button id="btnBookmarkToggle" type="button" class="star-btn" title="Favoritar página">&#9734;</button>
+      </form>
+
+      <div class="utility-controls">
+        <button id="btnBookmarks" class="tool-btn" title="Favoritos">&#9733; Favoritos</button>
+        <button id="btnHistory" class="tool-btn" title="Histórico">Histórico</button>
+        <button id="btnDownloads" class="tool-btn" title="Downloads">
+          Downloads <span id="dlBadge" class="badge hidden">0</span>
+        </button>
+        <button id="btnAdmin" class="tool-btn admin-btn" title="Configurações Admin">Config</button>
+      </div>
+    </div>
+  </div>
+
+  <aside id="drawer" class="drawer hidden">
+    <div class="drawer-header">
+      <h2 id="drawerTitle">Painel</h2>
+      <button id="btnCloseDrawer" class="icon-btn" title="Fechar">&times;</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <div id="pinModal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="pinModalTitle">Autenticação de Administrador</h3>
+      <p id="pinModalDesc">Digite o PIN de administrador para continuar (padrão inicial: 1234).</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="PIN" />
+      <div id="pinError" class="error-text hidden">PIN incorreto.</div>
+      <div class="modal-actions">
+        <button id="btnPinCancel" type="button" class="btn-secondary">Cancelar</button>
+        <button id="btnPinConfirm" type="button" class="btn-primary">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
