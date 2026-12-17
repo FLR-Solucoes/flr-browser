@@ -1,7 +1,7 @@
 import type { UpdateCheckResult } from './types';
 
-export const RELEASES_URL = 'https://github.com/FLR-Solucoes/FLR-Browser/releases';
-const LATEST_RELEASE_API = 'https://api.github.com/repos/FLR-Solucoes/FLR-Browser/releases/latest';
+export const RELEASES_URL = 'https://github.com/FLR-Solucoes/flr-browser/releases';
+const LATEST_RELEASE_API = 'https://api.github.com/repos/FLR-Solucoes/flr-browser/releases/latest';
 
 export function compareVersions(a: string, b: string): number {
   const parse = (v: string) =>
