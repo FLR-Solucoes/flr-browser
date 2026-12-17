@@ -6,13 +6,18 @@
   "author": "FLR Engenharia",
   "license": "PROPRIETARY",
   "scripts": {
+    "typecheck": "tsc --noEmit",
     "build": "tsc",
+    "test": "tsc && node --test tests/",
     "start": "tsc && electron .",
     "dist:win": "tsc && electron-builder --win nsis"
   },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3"
+  },
   "devDependencies": {
-    "electron": "^33.4.11",
-    "electron-builder": "^25.1.8",
+    "electron": "^46.0.0-beta.4",
+    "electron-builder": "^26.18.0",
     "typescript": "^5.7.3"
   },
   "build": {
@@ -31,7 +36,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "build/icon.ico"
@@ -44,7 +51,10 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "FLR Browser",
-      "installerLanguages": ["pt_BR", "en_US"],
+      "installerLanguages": [
+        "pt_BR",
+        "en_US"
+      ],
       "language": "1046"
     }
   }

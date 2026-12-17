@@ -12,7 +12,10 @@ class BrowserStore(context: Context) {
     private val prefs = context.getSharedPreferences("flr_browser_prefs", Context.MODE_PRIVATE)
 
     var homeUrl: String
-        get() = prefs.getString("home_url", "https://flr.eng.br") ?: "https://flr.eng.br"
+        get() {
+            val saved = prefs.getString("home_url", DEFAULT_HOME) ?: DEFAULT_HOME
+            return if (saved.trimEnd('/') == "https://flr.eng.br") DEFAULT_HOME else saved
+        }
         set(value) {
             val clean = value.trim().let {
                 if (it.startsWith("http://") || it.startsWith("https://")) it else "https://$it"
@@ -40,13 +43,16 @@ class BrowserStore(context: Context) {
     fun getBlacklist(): List<String> = readStringList("blacklist", emptyList())
     fun setBlacklist(list: List<String>) = writeStringList("blacklist", list)
 
-    fun getWhitelist(): List<String> = readStringList("whitelist", listOf("flr.eng.br"))
+    fun getWhitelist(): List<String> =
+        readStringList("whitelist", listOf("flrsolucoes.com.br")).map {
+            if (it.equals("flr.eng.br", ignoreCase = true)) "flrsolucoes.com.br" else it
+        }
     fun setWhitelist(list: List<String>) = writeStringList("whitelist", list)
 
     fun getBookmarks(): MutableList<Bookmark> {
         val raw = prefs.getString("bookmarks_json", null)
         if (raw == null) {
-            val defaults = mutableListOf(Bookmark("Portal FLR", "https://flr.eng.br"))
+            val defaults = mutableListOf(Bookmark("FLR Soluções", DEFAULT_HOME))
             saveBookmarks(defaults)
             return defaults
         }
@@ -54,9 +60,15 @@ class BrowserStore(context: Context) {
         val out = mutableListOf<Bookmark>()
         for (i in 0 until arr.length()) {
             val obj = arr.getJSONObject(i)
-            out.add(Bookmark(obj.optString("title"), obj.optString("url")))
+            val url = obj.optString("url").let { if (it.trimEnd('/') == "https://flr.eng.br") DEFAULT_HOME else it }
+            val title = obj.optString("title").let { if (it == "Portal FLR") "FLR Soluções" else it }
+            out.add(Bookmark(title, url))
         }
         return out
+    }
+
+    companion object {
+        const val DEFAULT_HOME = "https://flrsolucoes.com.br/"
     }
 
     fun saveBookmarks(list: List<Bookmark>) {

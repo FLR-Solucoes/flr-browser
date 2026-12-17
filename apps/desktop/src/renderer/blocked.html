@@ -2,73 +2,22 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' file: data:; font-src 'self' file:" />
   <title>Site Bloqueado - FLR Browser</title>
-  <style>
-    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at 50% 20%, #1E3154 0%, #0E182C 45%, #070C18 100%);
-      color: #F8FAFC;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .card {
-      max-width: 520px;
-      width: 100%;
-      background: rgba(14, 24, 44, 0.92);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      border-radius: 16px;
-      padding: 32px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-    }
-    img { width: 64px; height: 64px; margin-bottom: 16px; }
-    h1 { font-size: 22px; margin: 0 0 10px; color: #FCA5A5; }
-    p { font-size: 14px; color: #94A3B8; line-height: 1.5; margin: 0 0 14px; }
-    .url-box {
-      background: #070C18;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-family: Consolas, monospace;
-      font-size: 12px;
-      color: #CBD5E1;
-      word-break: break-all;
-      margin-bottom: 20px;
-    }
-    button {
-      background: #3B82F6;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 20px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:hover { background: #2563EB; }
-  </style>
+  <link rel="stylesheet" href="internal.css" />
 </head>
 <body>
-  <div class="card">
-    <img src="../../assets/icon.png" alt="FLR Browser" />
-    <h1>Acesso Bloqueado pela Política FLR</h1>
+  <div class="card danger">
+    <img class="logo" src="../../assets/icon.png" alt="FLR Browser" />
+    <div class="badge">Política FLR</div>
+    <h1>Acesso bloqueado</h1>
     <p id="modeText">Este site não está liberado para navegação neste dispositivo.</p>
     <div id="blockedUrl" class="url-box"></div>
-    <button onclick="history.back()">Voltar</button>
+    <div class="actions">
+      <button id="btnBack" type="button" class="secondary">Voltar</button>
+    </div>
   </div>
-  <script>
-    const params = new URLSearchParams(location.search);
-    const url = params.get('url') || '';
-    const mode = params.get('mode') || 'blacklist';
-    document.getElementById('blockedUrl').textContent = url;
-    document.getElementById('modeText').textContent =
-      mode === 'whitelist'
-        ? 'O navegador está no modo Lista Branca. Apenas domínios autorizados podem ser acessados.'
-        : 'Este domínio está na Lista Negra configurada pelo administrador.';
-  </script>
+  <script src="blocked.js"></script>
 </body>
 </html>

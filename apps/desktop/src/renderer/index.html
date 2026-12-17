@@ -1,19 +1,23 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  />
   <title>FLR Browser</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="chrome" class="chrome">
-    <div id="tabBar" class="tab-bar">
+    <div class="tab-bar" role="tablist" aria-label="Abas">
       <div class="brand-badge" title="FLR Browser">
-        <img src="../../assets/icon.png" alt="FLR" />
+        <img src="../../assets/icon.png" alt="FLR Browser" />
       </div>
       <div id="tabsContainer" class="tabs-container"></div>
-      <button id="btnNewTab" class="icon-btn new-tab-btn" title="Nova aba">+</button>
+      <button id="btnNewTab" class="icon-btn new-tab-btn" title="Nova aba (Ctrl+T)" aria-label="Nova aba">+</button>
       <div id="kioskBadge" class="kiosk-badge hidden">
         <span>Modo Quiosque</span>
         <button id="btnKioskUnlock" class="kiosk-unlock-btn" title="Desbloquear (Ctrl+Shift+K)">Admin</button>
@@ -22,47 +26,64 @@
 
     <div id="navBar" class="nav-bar">
       <div class="nav-controls">
-        <button id="btnBack" class="icon-btn" title="Voltar">&#8592;</button>
-        <button id="btnForward" class="icon-btn" title="Avançar">&#8594;</button>
-        <button id="btnReload" class="icon-btn" title="Recarregar">&#8635;</button>
-        <button id="btnHome" class="icon-btn home-btn" title="Página Inicial FLR">&#8962;</button>
+        <button id="btnBack" class="icon-btn" title="Voltar (Alt+←)" aria-label="Voltar">←</button>
+        <button id="btnForward" class="icon-btn" title="Avançar (Alt+→)" aria-label="Avançar">→</button>
+        <button id="btnReload" class="icon-btn" title="Recarregar (Ctrl+R)" aria-label="Recarregar">↻</button>
+        <button id="btnHome" class="icon-btn home-btn" title="Página inicial" aria-label="Página inicial">⌂</button>
       </div>
 
-      <form id="addressForm" class="address-form">
-        <input
-          id="addressInput"
-          type="text"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="Digite um endereço ou pesquise..."
-        />
-        <button id="btnBookmarkToggle" type="button" class="star-btn" title="Favoritar página">&#9734;</button>
-      </form>
+      <div class="address-wrap">
+        <form id="addressForm" class="address-form" autocomplete="off">
+          <span id="securityIndicator" class="security-indicator" aria-live="polite"></span>
+          <input
+            id="addressInput"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Digite um endereço ou pesquise… (Ctrl+L)"
+            aria-label="Endereço ou busca"
+          />
+          <button id="btnZoomReset" type="button" class="zoom-chip hidden" title="Redefinir zoom (Ctrl+0)"></button>
+          <button id="btnBookmarkToggle" type="button" class="star-btn" title="Favoritar (Ctrl+D)" aria-label="Favoritar página">☆</button>
+        </form>
+        <div id="omniboxPanel" class="omnibox-panel hidden" role="listbox" aria-label="Sugestões"></div>
+      </div>
 
       <div class="utility-controls">
-        <button id="btnBookmarks" class="tool-btn" title="Favoritos">&#9733; Favoritos</button>
-        <button id="btnHistory" class="tool-btn" title="Histórico">Histórico</button>
-        <button id="btnDownloads" class="tool-btn" title="Downloads">
-          Downloads <span id="dlBadge" class="badge hidden">0</span>
+        <button id="btnFind" class="icon-btn" title="Buscar na página (Ctrl+F)" aria-label="Buscar na página">⌕</button>
+        <button id="btnBookmarks" class="tool-btn" title="Favoritos">★<span class="tool-label">Favoritos</span></button>
+        <button id="btnHistory" class="tool-btn" title="Histórico (Ctrl+H)">◷<span class="tool-label">Histórico</span></button>
+        <button id="btnDownloads" class="tool-btn" title="Downloads (Ctrl+J)">
+          ↓<span class="tool-label">Downloads</span><span id="dlBadge" class="badge hidden">0</span>
         </button>
-        <button id="btnAdmin" class="tool-btn admin-btn" title="Configurações Admin">Config</button>
+        <button id="btnTheme" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema">☾</button>
+        <button id="btnAdmin" class="tool-btn admin-btn" title="Configurações do administrador">⚙<span class="tool-label">Config</span></button>
       </div>
+    </div>
+
+    <div id="findBar" class="find-bar hidden" role="search">
+      <input id="findInput" type="text" placeholder="Buscar na página…" aria-label="Buscar na página" autocomplete="off" />
+      <span id="findCount" class="find-count">0/0</span>
+      <button id="btnFindPrev" class="icon-btn" type="button" title="Ocorrência anterior (Shift+Enter)" aria-label="Anterior">↑</button>
+      <button id="btnFindNext" class="icon-btn" type="button" title="Próxima ocorrência (Enter)" aria-label="Próxima">↓</button>
+      <button id="btnFindClose" class="icon-btn" type="button" title="Fechar (Esc)" aria-label="Fechar busca">×</button>
     </div>
   </div>
 
-  <aside id="drawer" class="drawer hidden">
+  <aside id="drawer" class="drawer hidden" aria-label="Painel lateral">
     <div class="drawer-header">
       <h2 id="drawerTitle">Painel</h2>
-      <button id="btnCloseDrawer" class="icon-btn" title="Fechar">&times;</button>
+      <button id="btnCloseDrawer" class="icon-btn" title="Fechar" aria-label="Fechar painel">×</button>
     </div>
     <div id="drawerBody" class="drawer-body"></div>
   </aside>
 
-  <div id="pinModal" class="modal hidden">
+  <div id="pinModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="modal-card">
       <h3 id="pinModalTitle">Autenticação de Administrador</h3>
-      <p id="pinModalDesc">Digite o PIN de administrador para continuar (padrão inicial: 1234).</p>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="PIN" />
+      <p id="pinModalDesc">Digite o PIN de administrador para continuar.</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="PIN" aria-label="PIN de administrador" />
       <div id="pinError" class="error-text hidden">PIN incorreto.</div>
       <div class="modal-actions">
         <button id="btnPinCancel" type="button" class="btn-secondary">Cancelar</button>
@@ -70,6 +91,22 @@
       </div>
     </div>
   </div>
+
+  <div id="permissionModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="permTitle">
+    <div class="modal-card">
+      <div class="perm-icon">🛡</div>
+      <h3 id="permTitle">Permissão do site</h3>
+      <p id="permDesc">Este site deseja uma permissão.</p>
+      <div id="permOrigin" class="url-box"></div>
+      <div class="modal-actions perm-actions">
+        <button id="btnPermDenyOnce" type="button" class="btn-secondary" title="Bloquear apenas desta vez">Bloquear</button>
+        <button id="btnPermAllowOnce" type="button" class="btn-secondary">Permitir uma vez</button>
+        <button id="btnPermAllowAlways" type="button" class="btn-primary">Permitir sempre</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="renderer.js"></script>
 </body>

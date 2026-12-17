@@ -1,0 +1,111 @@
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("../../assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 15%, #16294A 0%, #0B1428 48%, #080D1A 100%);
+  color: #F8F9FB;
+  font-family: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.card {
+  max-width: 540px;
+  width: 100%;
+  background: rgba(14, 24, 44, 0.94);
+  border: 1px solid rgba(147, 164, 191, 0.22);
+  border-radius: 18px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+}
+
+.card.danger { border-color: rgba(239, 68, 68, 0.45); }
+.card.warn { border-color: rgba(201, 164, 76, 0.5); }
+
+img.logo { width: 58px; height: 58px; margin-bottom: 14px; border-radius: 14px; }
+
+.badge {
+  display: inline-block;
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  background: rgba(239, 68, 68, 0.18);
+  color: #FCA5A5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.warn .badge { background: rgba(201, 164, 76, 0.18); color: #E9CB86; border-color: rgba(201, 164, 76, 0.4); }
+
+h1 {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 22px;
+  margin: 0 0 10px;
+  color: #F8F9FB;
+}
+
+p { font-size: 14px; color: #A8B6CC; line-height: 1.55; margin: 0 0 14px; }
+
+.code {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  color: #E9CB86;
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.url-box {
+  background: #070C18;
+  border: 1px solid rgba(147, 164, 191, 0.22);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  color: #CBD5E1;
+  word-break: break-all;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+button {
+  background: #12A97A;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover { background: #0B7D5A; }
+button.secondary { background: #1B2D4E; color: #F8F9FB; }
+button.secondary:hover { background: #263C63; }
+button:focus-visible { outline: 2px solid #00B4D8; outline-offset: 2px; }
+button:disabled { opacity: 0.5; cursor: default; }
