@@ -1,9 +1,9 @@
 {
   "name": "flr-browser-desktop",
   "version": "1.0.0",
-  "description": "FLR Browser - Navegador corporativo FLR Engenharia",
+  "description": "FLR Browser - Navegador corporativo FLR Soluções",
   "main": "dist-ts/main.js",
-  "author": "FLR Engenharia",
+  "author": "FLR Soluções",
   "license": "PROPRIETARY",
   "scripts": {
     "typecheck": "tsc --noEmit",
